@@ -61,13 +61,29 @@ The limit is 90% of the starting quote for 10 USDC.
 
 ## Run it
 
+Requirements: Git and Rust installed through rustup. This repository pins Rust
+1.91.0; rustup downloads it if it is not already installed. The contract WASM
+and capture are committed, so you do not need Stellar CLI, a wallet or an RPC
+endpoint to run the tests.
+
 ```sh
 git clone https://github.com/roman-karpovich/kanatoko-integrator-demo.git
 cd kanatoko-integrator-demo
 cargo test --locked
 ```
 
-The tests replay the committed bundle offline and make no RPC calls.
+Expected result: two integration tests pass, covering the DCA scenario above
+and rejection of a read outside the capture. The tests replay the committed
+bundle offline and make no RPC calls. The first build may download Rust and
+Cargo dependencies; after that, you can also run:
+
+```sh
+cargo test --locked --offline
+```
+
+The demo pins Kanatoko 29 and a Protocol 29 capture. Offline replay remains
+usable when the live network upgrades; taking a new capture requires a
+Kanatoko version matching that network's protocol.
 
 ## Re-capture
 
