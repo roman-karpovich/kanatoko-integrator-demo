@@ -1,7 +1,5 @@
 //! A locally deployed DCA contract against the real Soroswap router and pair.
 
-use std::path::Path;
-
 use kanatoko::{
     mainnet,
     soroban_sdk::{testutils::Ledger as _, vec, Address, Vec},
@@ -13,7 +11,7 @@ mod dca {
 
     soroban_sdk::contractimport!(
         file = "fixtures/dca.wasm",
-        sha256 = "4dc4e0c72e86b16541c0808afde2eab69ec7cb9a35c8e2aa415e03bec2077c7f",
+        sha256 = "d21231e88a3355a2c43f39f74577a39cabf6cc999b9c50bcf1fa3868ce76fd72",
     );
 }
 
@@ -24,17 +22,6 @@ const XLM: &str = "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA";
 const USDC: &str = "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75";
 const DAY: u64 = 86_400;
 const TEN_USDC: i128 = 100_000_000;
-
-/// Replays the committed bundle offline. If the bundle has been deleted, this
-/// captures a new one from the public RPC instead.
-fn runner() -> AutoRunner {
-    let runner = mainnet().cache(BUNDLE);
-    if Path::new(BUNDLE).exists() {
-        runner.offline()
-    } else {
-        runner
-    }
-}
 
 /// A local account holding XLM and `usdc`. No real account or key is involved.
 fn local_user(fork: &ScenarioFork<'_>, label: &str, usdc: i128) -> Address {
@@ -65,7 +52,17 @@ fn quote_ten_usdc(fork: &ScenarioFork<'_>) -> i128 {
 
 #[test]
 fn dca_runs_against_the_real_pool() {
-    runner()
+    run_dca(mainnet().cache(BUNDLE).offline());
+}
+
+#[test]
+#[ignore = "reads mainnet state from RPC and replaces the committed capture"]
+fn refresh_dca_capture() {
+    run_dca(mainnet().cache(BUNDLE).refresh());
+}
+
+fn run_dca(runner: AutoRunner) {
+    runner
         .run(|fork| {
             fork.mock_all_auths();
             let env = fork.env();
@@ -100,11 +97,14 @@ fn dca_runs_against_the_real_pool() {
 
             // The next day the quote is below the limit, so the contract refuses.
             env.ledger().set_timestamp(env.ledger().timestamp() + DAY);
+            let reserves = pool_reserves(fork);
             assert_eq!(dca.try_execute(), Err(Ok(dca::Error::BelowLimit)));
+            assert_eq!(pool_reserves(fork), reserves);
+            println!("starting reserves {xlm_before} XLM, {usdc_before} USDC (stroops)");
             println!("first {xlm_out}, second {second_xlm_out}, whale {whale_usdc}");
             println!("quote after the large swap {moved_quote}, limit {limit}");
         })
-        .expect("the story must replay from the bundle");
+        .expect("the DCA scenario must complete");
 }
 
 #[test]

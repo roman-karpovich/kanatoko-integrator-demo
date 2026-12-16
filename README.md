@@ -1,14 +1,17 @@
 # Kanatoko integrator demo
 
-Write your own Soroban contract on top of a real protocol and test it locally
-against real mainnet state, with no deployment, wallet, faucet or fees, while
-the test controls time and price. This repository shows that with
-[Kanatoko](https://github.com/roman-karpovich/kanatoko).
+Test a local Soroban contract against the Soroswap router and pool captured
+from Stellar mainnet. [Kanatoko](https://github.com/roman-karpovich/kanatoko)
+runs the swap on your machine. Advance the clock, move the price with another
+swap, then check whether your contract still trades.
+
+[Run the demo](#run-it) · [Read the Rust test](tests/demo.rs) ·
+[Use the Kanatoko agent skill](skills/kanatoko/SKILL.md)
 
 - This is an example contract. It is not audited and not for production.
 - It is not affiliated with Soroswap.
-- The deployed code is not modified: the Soroswap router and pair run their real
-  WASM from the capture.
+- The Soroswap router and pair run their original WASM from the capture.
+- Funding and authorization are mocked locally. No transaction is submitted.
 - Ledger time and price here are local test conditions. They say nothing about
   how the network or market will behave.
 - A passing test does not prove fees, transaction admission, ordering or state
@@ -44,25 +47,26 @@ let second_xlm_out = dca.execute();
 
 ## Observed results
 
-Captured at mainnet ledger 65391822, protocol 29. All amounts are in stroops.
-The limit is 90% of the starting quote for 10 USDC.
+Captured at [mainnet ledger 66026344](https://horizon.stellar.org/ledgers/66026344)
+on Protocol 30. The table uses base units (10,000,000 per XLM or USDC).
+The limit is 90% of the starting quote for a swap of 10 USDC.
 
 | Step | Result |
 | --- | --- |
-| Starting reserves (XLM, USDC) | `(3671540542787, 543638564537)` |
-| First `execute` | swaps 10 USDC for `673214699` XLM; reserves become `(3670867328088, 543738564537)` |
+| Starting reserves (XLM, USDC) | `(96997066744, 11184425744)` |
+| First `execute` | `100000000` USDC units in, `857009906` XLM units out. Reserves become `(96140056838, 11284425744)` |
 | Immediately again | `TooEarly` |
-| One day later | swaps 10 USDC for `672967491` XLM |
-| Another account swaps `108767712907` USDC | 10 USDC now quotes `467414937` XLM, below the limit of `605893229` |
-| Next day | `BelowLimit` |
-| USDC balance of an address outside the capture | `UnknownLedgerKeys` (`count: 1`) |
+| One day later | `100000000` USDC units in, `841976264` XLM units out |
+| Another account swaps `2276885148` USDC units | The next quote falls to `575658509` XLM units, below the limit of `771308915` |
+| Next day | `BelowLimit`, with both reserves unchanged |
+| Read the router's uncaptured USDC balance | `UnknownLedgerKeys` (one missing key) |
 
 `cargo test --locked -- --nocapture` prints these swap and quote values.
 
 ## Run it
 
-Requirements: Git and Rust installed through rustup. This repository pins Rust
-1.91.0; rustup downloads it if it is not already installed. The contract WASM
+Install Git and rustup. This repository pins Rust 1.91.0, which rustup
+downloads if it is not already installed. The contract WASM
 and capture are committed, so you do not need Stellar CLI, a wallet or an RPC
 endpoint to run the tests.
 
@@ -72,37 +76,37 @@ cd kanatoko-integrator-demo
 cargo test --locked
 ```
 
-Expected result: two integration tests pass, covering the DCA scenario above
-and rejection of a read outside the capture. The tests replay the committed
-bundle offline and make no RPC calls. The first build may download Rust and
-Cargo dependencies; after that, you can also run:
+Two tests pass and one is ignored. The DCA scenario and the missing-key check
+always run offline, even if the bundle is missing. Only the explicit refresh
+test reads from RPC. Once Cargo has downloaded the dependencies, run again
+with network access disabled for Cargo as well.
 
 ```sh
 cargo test --locked --offline
 ```
 
-The demo pins Kanatoko 29 and a Protocol 29 capture. Offline replay remains
-usable when the live network upgrades; taking a new capture requires a
-Kanatoko version matching that network's protocol.
+This revision pairs Kanatoko 30.1.1 with a Protocol 30 capture. The
+[Protocol 29 demo](https://github.com/roman-karpovich/kanatoko-integrator-demo/tree/3b05feacd1a9fe01dc63482a2e0b6b9412aa987f)
+remains available with its original lockfile and fixture.
 
 ## Re-capture
 
-Delete the bundle and run the main test. With no bundle present, the runner
-captures a new one from the public RPC `https://mainnet.sorobanrpc.com`:
+To replace `fixtures/capture.json`, first check that the Kanatoko major
+matches the live protocol. Run the ignored test alone. It reads from
+`https://mainnet.sorobanrpc.com` and runs the same DCA scenario locally.
 
 ```sh
-rm fixtures/capture.json
-cargo test --locked dca_runs_against_the_real_pool
-cargo test --locked
+cargo test --locked --test demo refresh_dca_capture -- --ignored --exact
+cargo test --locked --offline --test demo -- --nocapture
 ```
 
-The assertions are relative, so they hold on a new capture. The table above
-describes the committed one.
+Review the changed ledger, WASM hashes and results before committing a new
+capture. Update the table and `NOTICE` to match.
 
 ## Rebuild the contract
 
-`fixtures/dca.wasm` is committed, and its SHA-256 is pinned in
-`tests/demo.rs`: `4dc4e0c72e86b16541c0808afde2eab69ec7cb9a35c8e2aa415e03bec2077c7f`.
+The committed `fixtures/dca.wasm` was built with stellar-cli 30.0.1 and
+Rust 1.92.0. The CLI embeds its version in the WASM.
 
 ```sh
 RUSTUP_TOOLCHAIN=1.92.0 stellar contract build \
@@ -112,8 +116,9 @@ RUSTUP_TOOLCHAIN=1.92.0 stellar contract build \
   --locked
 ```
 
-Built with stellar-cli 27.0.0 and rustc 1.92.0. The contract is excluded from
-the host build.
+If you change the contract, rebuild it separately and check the new SHA-256
+against the pin in `tests/demo.rs`. Update the pin for the build you intend
+to test before rerunning the offline tests.
 
 ## License
 

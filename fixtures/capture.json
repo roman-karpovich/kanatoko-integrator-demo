@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "ledger_snapshot": {
-    "protocol_version": 29,
-    "sequence_number": 65391822,
-    "timestamp": 1794245152,
+    "protocol_version": 30,
+    "sequence_number": 66026344,
+    "timestamp": 1797423030,
     "network_id": "7ac33997544e3175d266bd022439b22cdb16508c01163f26e5cb2a3e1045a979",
     "base_reserve": 5000000,
     "min_persistent_entry_ttl": 2073600,
@@ -12,11 +12,11 @@
     "ledger_entries": [
       {
         "entry": {
-          "last_modified_ledger_seq": 65287496,
+          "last_modified_ledger_seq": 66019184,
           "data": {
             "account": {
               "account_id": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
-              "balance": "321099354850",
+              "balance": "321223642846",
               "seq_num": "144373126631784461",
               "num_sub_entries": 6,
               "inflation_dest": null,
@@ -108,11 +108,11 @@
           },
           "ext": "v0"
         },
-        "live_until": 67234828
+        "live_until": 67255250
       },
       {
         "entry": {
-          "last_modified_ledger_seq": 65391797,
+          "last_modified_ledger_seq": 66026014,
           "data": {
             "contract_data": {
               "ext": "v0",
@@ -146,7 +146,7 @@
                         "u32": 2
                       },
                       "val": {
-                        "i128": "3671540542787"
+                        "i128": "96997066744"
                       }
                     },
                     {
@@ -154,7 +154,7 @@
                         "u32": 3
                       },
                       "val": {
-                        "i128": "543638564537"
+                        "i128": "11184425744"
                       }
                     },
                     {
@@ -163,6 +163,14 @@
                       },
                       "val": {
                         "address": "CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2"
+                      }
+                    },
+                    {
+                      "key": {
+                        "u32": 5
+                      },
+                      "val": {
+                        "i128": "1081275489419454314589"
                       }
                     },
                     {
@@ -207,7 +215,7 @@
                         ]
                       },
                       "val": {
-                        "i128": "1216339746083"
+                        "i128": "27809718347"
                       }
                     }
                   ]
@@ -217,11 +225,11 @@
           },
           "ext": "v0"
         },
-        "live_until": 65908873
+        "live_until": 66542681
       },
       {
         "entry": {
-          "last_modified_ledger_seq": 65391797,
+          "last_modified_ledger_seq": 66026014,
           "data": {
             "contract_data": {
               "ext": "v0",
@@ -244,7 +252,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "3671540542787"
+                      "i128": "96997066744"
                     }
                   },
                   {
@@ -269,11 +277,11 @@
           },
           "ext": "v0"
         },
-        "live_until": 65908873
+        "live_until": 66542681
       },
       {
         "entry": {
-          "last_modified_ledger_seq": 50463386,
+          "last_modified_ledger_seq": 65706036,
           "data": {
             "contract_data": {
               "ext": "v0",
@@ -340,7 +348,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 67627770
+        "live_until": 69123283
       },
       {
         "entry": {
@@ -475,7 +483,7 @@
       },
       {
         "entry": {
-          "last_modified_ledger_seq": 65391797,
+          "last_modified_ledger_seq": 66026014,
           "data": {
             "contract_data": {
               "ext": "v0",
@@ -498,7 +506,7 @@
                       "symbol": "amount"
                     },
                     "val": {
-                      "i128": "543638564537"
+                      "i128": "11184425744"
                     }
                   },
                   {
@@ -523,11 +531,11 @@
           },
           "ext": "v0"
         },
-        "live_until": 65908873
+        "live_until": 66542681
       },
       {
         "entry": {
-          "last_modified_ledger_seq": 62313360,
+          "last_modified_ledger_seq": 65707997,
           "data": {
             "contract_data": {
               "ext": "v0",
@@ -626,7 +634,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 67326585
+        "live_until": 69095570
       },
       {
         "entry": {
@@ -688,7 +696,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 67235018
+        "live_until": 67255250
       },
       {
         "entry": {
@@ -726,7 +734,7 @@
   "known_absent": [
     "AAAAAAAAAABJGOIgds11DF/slLNVvQZRGPu9JIh3tQrCC7XGxRyqGw==",
     "AAAAAAAAAACD8uOao05TQDbeYtUBTB+MBfMluOs86dMVIKdQ5zz7Ng==",
-    "AAAABgAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABQAAAAB",
+    "AAAABgAAAAGVgqAKGE8o4P62+xPEC55XrrI11sd3TCoQNvlkrgp51gAAABQAAAAB",
     "AAAABgAAAAGetNfgUoqCcXctaWzcaNHasgv02KBwMqNeDwKZhqzFHgAAABUOWEdQFwSDCAAAAAA=",
     "AAAABgAAAAGetNfgUoqCcXctaWzcaNHasgv02KBwMqNeDwKZhqzFHgAAABVM5l8NaFYv7wAAAAA=",
     "AAAABgAAAAGetNfgUoqCcXctaWzcaNHasgv02KBwMqNeDwKZhqzFHgAAABVQlkVixHWwQAAAAAA=",
@@ -741,11 +749,11 @@
   "provenance": {
     "rpc_origin": "https://mainnet.sorobanrpc.com",
     "network_passphrase": "Public Global Stellar Network ; September 2015",
-    "ledger_sequence": 65391822,
-    "ledger_hash": "e0e3114eaece015040b4f68f769191c9ca86e310e29a9aea133f5cd104c8db77",
-    "protocol_version": 29
+    "ledger_sequence": 66026344,
+    "ledger_hash": "d3be3ff28561c0df25d879e52f4611e3b484200cb24069f7643758d163c0925f",
+    "protocol_version": 30
   },
-  "ledger_digest": "78f400d7e5ee5695c33bdce4ebff02937faa9e4269dc3fd40853d426e42dc670",
-  "inventory_digest": "d60cda90a49641766ee65e20efe960088b163240c718e5e2e2fb0ea680f1b208",
-  "canonical_digest": "1ae743be855563954d644f4e0861b6ca0da920b8fd372601ff6476ed3cde41a1"
+  "ledger_digest": "209649a36d364c9c3e7481198be2290a0cd584b859bf434b08960e5d3f39c4ff",
+  "inventory_digest": "da0ae49fbd2137ec54b4b1361b97701c2491d8a10bd9a5a639edb30a80393bdd",
+  "canonical_digest": "88faf57e90331c44d42e87e16ccd94b25abe6636ecbc841e1e905fc0b7ef7622"
 }

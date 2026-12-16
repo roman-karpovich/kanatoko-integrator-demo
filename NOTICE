@@ -6,7 +6,7 @@ Apache License, Version 2.0, at your option (see LICENSE-MIT and
 LICENSE-APACHE).
 
 The file fixtures/capture.json contains contract code and contract data
-captured unmodified from the public Stellar mainnet at ledger 65391822,
+captured unmodified from the public Stellar mainnet at ledger 66026344,
 including WASM from the Soroswap project:
 
   Soroswap core (router and pair)
